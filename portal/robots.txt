@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
+# Yönetim ekranlarını arama motoru sonuçlarına dahil etme.
+Disallow: /admin.html
+Disallow: /admin-v4/
+Disallow: /uye-yonetimi.html
+
 Sitemap: https://uzmantool.com.tr/sitemap.xml

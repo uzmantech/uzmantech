@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e19">
+<meta name="description" content="Android telefon teknik servisinde model numarası, cihaz kod adı, yapı numarası, Android sürümü, güvenlik yaması ve işlemci platformu bilgilerini güvenli biçimde toplama rehberi.">
+<title>Android cihaz kimliği nasıl doğrulanır? Servis ön kontrol rehberi | Uzmantool</title>
+<link rel="canonical" href="https://uzmantool.com.tr/rehberler/cihaz-kimligi-servis-on-kontrolu.html">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/site-header.css?v=dropdown-layer-20261114-4">
+<style>
+.guide-wrap{width:min(900px,calc(100% - 32px));margin:38px auto 70px;color:#eaf2ff}
+.guide-breadcrumb{font-size:12px;color:#8da9c5;margin-bottom:18px}.guide-breadcrumb a{color:#65c9ff;text-decoration:none}
+.guide-kicker{color:#55cafa;font-size:11px;font-weight:800;letter-spacing:1.8px}
+.guide-wrap h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-1px;margin:10px 0 14px}
+.guide-lead{font-size:17px;line-height:1.8;color:#b9cbe0}
+.guide-meta{font-size:12px;color:#829ab5;border-bottom:1px solid #263b54;padding:14px 0 22px}
+.guide-body{margin-top:25px;font-size:15px;line-height:1.85;color:#c7d5e5}
+.guide-body h2{font-size:23px;line-height:1.3;color:#f0f6ff;margin:32px 0 10px}
+.guide-body h3{font-size:17px;color:#eaf4ff;margin:22px 0 8px}
+.guide-body p{margin:10px 0}.guide-body ul,.guide-body ol{padding-left:24px}
+.guide-body li{margin:7px 0}.guide-body code{background:#10243b;border:1px solid #294765;border-radius:5px;padding:2px 6px;color:#9be0ff}
+.guide-note{margin:20px 0;padding:16px 18px;border:1px solid #28547a;border-radius:12px;background:#0d2034;color:#cfe3f7}
+.guide-warning{border-color:#765b2b;background:#2a2112;color:#f3dfb6}
+.guide-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.guide-links a{color:#71ceff}
+.guide-footer{border-top:1px solid #263b54;padding:24px;text-align:center;color:#8198b2;font-size:12px}
+@media(max-width:600px){.guide-wrap{width:calc(100% - 24px);margin-top:24px}.guide-body{font-size:14px}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0160654735972608" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="dash-topbar site-global-header">
+ <a class="site-header-brand" href="../index.html"><img src="../assets/logo.svg" alt="Uzmantech"><span><b>UZMANTECH</b><small>TEKNİK ÇÖZÜM PLATFORMU</small></span></a>
+ <nav class="site-global-nav" aria-label="Ana menü"><a class="site-nav-link" href="../index.html"><b>Ana Sayfa</b></a><a class="site-nav-link" href="../archive.html"><b>Dosya Arşivi</b></a><a class="site-nav-link active" href="../rehberler.html"><b>Teknik Rehberler</b></a><a class="site-nav-link" href="../destek.html"><b>İletişim</b></a></nav>
+</header>
+<main class="guide-wrap">
+<div class="guide-breadcrumb"><a href="../index.html">Ana Sayfa</a> / <a href="../rehberler.html">Teknik Rehberler</a> / Cihaz kimliği</div>
+<p class="guide-kicker">ANDROID • MODEL DOĞRULAMA • SERVİS ÖN KONTROLÜ</p>
+<h1>Android cihaz kimliği nasıl doğrulanır? Servis öncesi kontrol rehberi</h1>
+<p class="guide-lead">Firmware, sürücü veya uyumluluk kaydı aramadan önce cihazın gerçek modelini ve yazılım derlemesini belirleyin. Kutu üzerindeki ticari isim tek başına yeterli olmayabilir; aynı ailede farklı donanım ve bölge varyantları bulunabilir.</p>
+<p class="guide-meta">Uzmantool Teknik Rehber • Güncelleme: 12 Aralık 2026 • Okuma ve tanılama rehberi</p>
+<div class="guide-body">
+<h2>1. Ayarlar ekranından temel bilgileri kaydedin</h2>
+<p>Telefon açık ve erişilebilir durumdaysa önce Ayarlar bölümündeki Telefon hakkında / Cihaz hakkında ekranını inceleyin. Üreticiye göre menü isimleri değişebilir. Aşağıdaki bilgileri servis kaydına yazın:</p>
+<ul><li>Tam model numarası ve ürün kodu</li><li>Android sürümü ve varsa üretici arayüzü sürümü</li><li>Yapı numarası veya tam yazılım sürümü</li><li>Android güvenlik güncellemesi tarihi</li><li>Depolama/RAM varyantı ve bölge bilgisi (gösteriliyorsa)</li></ul>
+<p>Yalnızca pazarlama adını not etmek yerine model numarasını aynen kopyalayın. Model numarası cihazın kutusunda, ayarlar ekranında veya üreticinin resmi cihaz bilgilerinde bulunabilir.</p>
+<h2>2. ADB üzerinden salt okunur bilgi alın</h2>
+<p>USB hata ayıklama daha önce etkinleştirilmiş ve bilgisayar telefona yetkilendirilmişse Android Platform Tools içinden aşağıdaki salt okunur komutlar kullanılabilir. Bu komutlar cihaz yazılımını değiştirmez; sistem özelliklerini ekrana yazdırır.</p>
+<h3>Model ve cihaz kod adı</h3>
+<p><code>adb shell getprop ro.product.model</code></p>
+<p><code>adb shell getprop ro.product.device</code></p>
+<h3>Yazılım derlemesi ve Android sürümü</h3>
+<p><code>adb shell getprop ro.build.fingerprint</code></p>
+<p><code>adb shell getprop ro.build.version.release</code></p>
+<p><code>adb shell getprop ro.build.version.security_patch</code></p>
+<h3>Platform bilgisi</h3>
+<p><code>adb shell getprop ro.board.platform</code></p>
+<p>Üreticiye ve yazılım sürümüne bağlı olarak bazı özellikler boş dönebilir veya farklı özellik adlarında bulunabilir. Tek bir komutun çıktısını cihazın kesin donanım kimliği olarak kabul etmeyin; mümkünse ayarlar ekranı ve üretici kayıtlarıyla karşılaştırın.</p>
+<h2>3. ADB bağlantısı yoksa ne yapmalı?</h2>
+<p>ADB komutları cihazı görmüyorsa önce kablo, USB veri modu, USB hata ayıklama izni ve bilgisayar sürücüsünü kontrol edin. <code>adb devices</code> çıktısında <code>unauthorized</code> görünüyorsa telefon ekranındaki bilgisayar yetkilendirme penceresini inceleyin. Boş liste veya <code>offline</code> durumunda bağlantı sorununu çözmeden cihaz kimliği toplamaya devam etmeyin.</p>
+<p>Adım adım bağlantı kontrolleri için <a href="adb-cihaz-algilama.html">ADB cihazı algılanmıyor rehberini</a> inceleyin.</p>
+<h2>4. Fastboot modunda ürün bilgisini kontrol edin</h2>
+<p>Cihaz üreticisinin desteklediği durumlarda ve telefon zaten Fastboot modundayken, bilgisayarda <code>fastboot devices</code> komutuyla bağlantı görülebilir. Bazı cihazlarda <code>fastboot getvar product</code> ürün kodunu gösterebilir. Bu bilgi her modelde sunulmaz; boş veya erişilemeyen sonuç, cihazda ürün kodu bulunmadığı anlamına gelmez.</p>
+<div class="guide-note guide-warning"><b>Önemli:</b> Bu rehberdeki Fastboot komutu yalnızca bilgi okumaya yöneliktir. Kilit açma, bölüm yazma, silme veya firmware yükleme komutları bu kontrolün parçası değildir. Ne yaptığınızdan emin değilseniz cihazı Fastboot modunda bırakmayın ve üreticinin modelinize özel yönergelerini izleyin.</div>
+<h2>5. Model adı, kod adı ve işlemciyi birbirine karıştırmayın</h2>
+<p>Ticari model adı kullanıcının gördüğü ürün ismidir. Model numarası donanım varyantını ayırmaya yardımcı olur. Cihaz kod adı ise üretici yazılımı ve teknik topluluklarda kullanılan ayrı bir tanımlayıcı olabilir. İşlemci platformu da farklı bir bilgidir; aynı platformu kullanan iki cihazın firmware veya servis yöntemi mutlaka aynı değildir.</p>
+<p>Bu nedenle firmware veya Temp Root uyumluluğu araştırırken şu dört bilgiyi birlikte karşılaştırın: model numarası, cihaz kod adı, işlemci/platform ve tam yazılım derlemesi. Bölge varyantı ve güvenlik yaması da sonuç üzerinde etkili olabilir.</p>
+<h2>6. Servis kaydı için örnek bilgi formu</h2>
+<ul><li><b>Marka / ticari model:</b> Üreticinin ürün adı</li><li><b>Model numarası:</b> Ayarlar veya cihaz etiketi üzerindeki tam kod</li><li><b>Cihaz kod adı:</b> Doğrulanmışsa</li><li><b>İşlemci platformu:</b> Güvenilir cihaz kaynağından doğrulanmış bilgi</li><li><b>Android sürümü:</b> Cihazın bildirdiği sürüm</li><li><b>Yapı numarası:</b> Tam derleme/fingerprint</li><li><b>Güvenlik yaması:</b> Tarih bilgisi</li><li><b>Bilgi kaynağı:</b> Ayarlar, ADB, Fastboot veya üretici kaydı</li></ul>
+<h2>7. İşleme başlamadan önce son kontrol</h2>
+<p>Topladığınız bilgileri hedef dosyanın desteklediği model ve sürüm listesiyle karşılaştırın. Eşleşme belirsizse yalnızca benzer ticari isimden hareketle işlem yapmayın. Kullanıcı verilerini yedekleyin, dosya kaynağını doğrulayın ve cihaz sahibinin işlem için yetkili olduğundan emin olun.</p>
+<div class="guide-note"><b>Özet:</b> Doğru servis kararı için tek bir model adı yerine birden fazla bağımsız cihaz bilgisini birlikte doğrulayın. Kaynağı ve doğrulama düzeyi belli olmayan bir kayıt, kesin uyumluluk kanıtı değildir.</div>
+</div>
+<div class="guide-links"><a href="../rehberler.html">← Tüm teknik rehberler</a><a href="firmware-dosya-secimi.html">Firmware seçimi rehberi →</a><a href="xiaomi-temproot-uyumluluk.html">Temp Root uyumluluk rehberi →</a></div>
+</main>
+<footer class="guide-footer">© 2026 Uzmantech · <a href="../gizlilik-politikasi.html">Gizlilik Politikası</a> · <a href="../kullanim-sartlari.html">Kullanım Şartları</a> · <a href="../destek.html">İletişim</a></footer>
+</body></html>

@@ -3,6 +3,7 @@ const layout=$(".dash-layout"),download=$("#download"),account=$("#accountPage")
 const primary=$(".dash-primary"),license=$("#license"),support=$("#support"),announcements=$("#announcements"),premium=$("#premium"),packages=$("#packages"),welcome=$(".welcome-card");
 const make=(id,title,sub)=>{const el=document.createElement("section");el.className="portal-page";el.dataset.pageView=id;el.innerHTML='<div class="portal-page-heading"><span class="eyebrow">UZMANTOOL PORTAL</span><h1>'+title+'</h1><p>'+sub+'</p></div>';const footer=main.querySelector(".dash-footer");if(footer)main.insertBefore(el,footer);else main.appendChild(el);return el;};
 const home=make("home","Ana Sayfa","Hesabınızın ve Uzmantool hizmetlerinin genel görünümü.");home.querySelector(".portal-page-heading")?.remove();home.prepend(layout);
+const guide=main.querySelector(".portal-content-guide");if(guide)home.appendChild(guide);
 const downloadPage=make("download","İndir","Uzmantool masaüstü uygulamasını indirin ve kurulum bilgilerine ulaşın.");if(download)downloadPage.appendChild(download);
 const ann=make("announcements","Duyurular","Uzmantool ve Uzmantech ile ilgili önemli bilgilendirmeler.");if(announcements)ann.appendChild(announcements);
 const help=make("help","Destek","Bağımsız destek merkezi.");

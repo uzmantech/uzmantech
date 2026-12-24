@@ -70,7 +70,14 @@
 <h2>7. İşleme başlamadan önce son kontrol</h2>
 <p>Topladığınız bilgileri hedef dosyanın desteklediği model ve sürüm listesiyle karşılaştırın. Eşleşme belirsizse yalnızca benzer ticari isimden hareketle işlem yapmayın. Kullanıcı verilerini yedekleyin, dosya kaynağını doğrulayın ve cihaz sahibinin işlem için yetkili olduğundan emin olun.</p>
 <div class="guide-note"><b>Özet:</b> Doğru servis kararı için tek bir model adı yerine birden fazla bağımsız cihaz bilgisini birlikte doğrulayın. Kaynağı ve doğrulama düzeyi belli olmayan bir kayıt, kesin uyumluluk kanıtı değildir.</div>
-</div>
+<section class="guide-note"><h2>Uygulamalı örnek: servis öncesi kayıt</h2><p>Bir cihaz teslim alındığında aşağıdaki gibi kayıt oluşturun; değerleri gerçek cihazdan doldurun:</p><pre><code>Marka/model:
+Tam model kodu:
+Cihaz kod adı:
+Android sürümü:
+Yapı numarası:
+Güvenlik yaması:
+Bilgi kaynağı: Ayarlar / ADB / Fastboot
+Doğrulama: Tamamlandı / Eksik</code></pre><p>Model kodu ile yapı numarası uyuşmuyorsa dosya seçimine geçmeyin. Eksik alanı tahminle tamamlamak yerine “doğrulanmadı” olarak bırakın.</p></section></div>
 <div class="guide-links"><a href="../rehberler.html">← Tüm teknik rehberler</a><a href="firmware-dosya-secimi.html">Firmware seçimi rehberi →</a><a href="xiaomi-temproot-uyumluluk.html">Temp Root uyumluluk rehberi →</a></div>
 </main>
 <footer class="guide-footer">© 2026 Uzmantech · <a href="../gizlilik-politikasi.html">Gizlilik Politikası</a> · <a href="../kullanim-sartlari.html">Kullanım Şartları</a> · <a href="../destek.html">İletişim</a></footer>

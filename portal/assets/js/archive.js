@@ -522,7 +522,7 @@ async function enforceArchiveLicense(){
 
  // İndirme yetkisi: yönetici veya ücretli plan sahibi.
  archiveCurrentUser=user;
- const paidArchivePlans=new Set(["weekly","monthly","half_year","annual","365","full_365"]);
+ const paidArchivePlans=new Set(["trial_7","weekly","monthly","half_year","annual","365","full_365"]);
  archiveHasDownloadAccess=String(user.role||"").toLowerCase()==="admin"||paidArchivePlans.has(String(user.license_plan||"").toLowerCase());
  // Oturum doğrulandı. Yönetici kimliği veri yükleme sürecinden bağımsız korunur.
  syncArchiveHeader(user);

@@ -35,6 +35,8 @@
    set("#yoldasDurum", list.length ? "" : "Henüz kayıt yok. Sayaç kurulduktan sonraki açılışlar sayılır.");
   } catch (e) { set("#yoldasDurum", e.message || "Sayaç okunamadı."); }
  }
- document.addEventListener("click", e => { if (e.target.closest('[data-view="siteMetrics"],#reloadSiteMetrics')) load(); });
- if ($("#siteMetrics").classList.contains("active")) load();
+ document.addEventListener("click", e => {
+  if (e.target.closest('[data-view="yoldas"],#reloadYoldas')) { load(); setTimeout(() => set("#breadcrumb", "Yoldaş")); }
+ });
+ if ($("#yoldas").classList.contains("active")) load();
 })();

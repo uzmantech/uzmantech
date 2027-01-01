@@ -1,5 +1,5 @@
 // Yoldaş APK'sını GitHub'daki sürümden alıp "Yoldas.apk" adıyla verir. Yeni sürümde yalnızca KAYNAK değişir.
-const KAYNAK = 'https://github.com/uzmantech/uzmantech/releases/download/v5.6/app-paylasim-release.apk';
+const KAYNAK = 'https://github.com/uzmantech/uzmantech/releases/download/v5.8/Yoldas.apk';
 
 export async function onRequest({ request }) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
